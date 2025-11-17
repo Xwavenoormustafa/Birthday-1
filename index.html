@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Day Just For You</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Tone.js for a beautiful, simple sound effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <style>
+        /* Global Styles and Inter Font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --primary-color: #fca5a5; /* Rose-300 */
+            --secondary-color: #a78bfa; /* Violet-400 */
+            --bg-color: #0f172a; /* Slate-900 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: #e2e8f0; /* Slate-200 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Prevent scroll from background effects */
+        }
+
+        /* Initial Button Styling */
+        #start-button {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 4px 15px rgba(252, 165, 165, 0.4);
+        }
+        #start-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(252, 165, 165, 0.6);
+        }
+
+        /* Keyframe for subtle float/pulse animation */
+        @keyframes floatPulse {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-10px) scale(1.05); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 0.8; }
+        }
+
+        /* Animation class for the initial message */
+        .float-pulse {
+            animation: floatPulse 4s ease-in-out infinite;
+        }
+
+        /* Confetti effect container (for the reveal) */
+        #confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        /* Confetti piece styling */
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 16px;
+            opacity: 0;
+            will-change: transform;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Specific animation for text reveal */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive styling for the main card */
+        #main-card {
+            max-height: 90vh;
+        }
+
+        /* Dark overlay for modal */
+        #modal-overlay {
+            background-color: rgba(15, 23, 42, 0.9);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Confetti Container (hidden until final reveal) -->
+    <div id="confetti-container" class="hidden"></div>
+
+    <!-- Main Content Card -->
+    <div id="main-card" class="relative w-11/12 md:w-3/4 lg:w-1/2 bg-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl transition-all duration-1000 overflow-y-auto">
+
+        <!-- Stage 0: Start Button -->
+        <div id="stage-0" class="text-center transition-opacity duration-500">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-8 text-rose-300">
+                You Have a Special Message
+            </h1>
+            <button id="start-button" class="px-8 py-3 bg-rose-400 text-slate-900 font-bold text-xl rounded-full hover:bg-rose-300 focus:outline-none" onclick="startGreeting()">
+                Open Greeting
+            </button>
+        </div>
+
+        <!-- Stages 1-4 Content (Hidden initially) -->
+        <div id="greeting-content" class="hidden text-center">
+
+            <!-- Stage 1: Initial Greeting -->
+            <h2 id="stage-1" class="text-3xl md:text-4xl font-semibold mb-6 text-violet-400 fade-in-up" style="animation-delay: 0.2s;">
+                Hey, My Amazing Friend!
+            </h2>
+
+            <!-- Stage 2: The Journey/Anticipation -->
+            <p id="stage-2" class="text-lg md:text-xl text-slate-300 my-8 leading-relaxed max-w-2xl mx-auto fade-in-up" style="animation-delay: 0.8s;">
+                I've prepared a little journey just for you, because you deserve something as unique and thoughtful as you are. Before we get to the main event...
+            </p>
+
+            <!-- Stage 3 Button: Heartfelt Message Trigger -->
+            <button id="stage-3-button" class="mt-6 px-6 py-2 bg-slate-700 text-rose-300 border border-rose-400 rounded-lg hover:bg-slate-600 transition duration-300 float-pulse fade-in-up" style="animation-delay: 1.4s;" onclick="revealMessage()">
+                Click for a Thought
+            </button>
+
+            <!-- Stage 3: Heartfelt Message (Hidden initially) -->
+            <!-- Stage 3: Heartfelt Message (Hidden initially) -->
+<div id="stage-3-message" class="hidden mt-10 p-6 bg-slate-700 rounded-xl text-left shadow-lg fade-in-up">
+    <p class="text-sm md:text-base italic text-slate-300 leading-relaxed">
+        Jawwn..... Wifey..Mera Sukoon.....Mera Hamsafar..... jana Happy Birthday To you......May Alla Pak Hamesha apko Khush rakhe Salamat rakhey....😘💋
+        is janam din mein Allah Apko Apki har khuwaish pori kary Apko wo sb atta kry nai zindagi mn jese ap behad chhahti hy Allah apko Kamyaabi dy....💋❤️
+    </p>
+    <p class="text-sm md:text-base italic text-slate-300 mt-4 leading-relaxed">
+        jana🥺💗🤌🌎 Mein Apse Bhut Pyaaar karta hun Bhut xyada apno sy b zyada apko apna smjhta hun🌎💗 
+        Meri khushi meri sans Ap men hyn...🥺🌎
+    </p>
+    <p class="text-sm md:text-base italic text-slate-300 mt-4 leading-relaxed">
+        Happy Birthday 🎂 Dear Mukki jawn Meri🍫 zoja
+    </p>
+    <p class="text-sm md:text-base italic text-slate-300 mt-4 leading-relaxed">
+        Kabhi gussa kabhi larty hyn ttw kabhi pyar sy batten karten hy tw kbhi koi esa din hota hay theek sy baten n ho pati so yh mqsd nhi k apse pyr km hw ya dil bhar gaya ho hargiz nhi yeah gandi soch ap nikal dein....🫂❤️
+        I'm Lucky k ap etna trust etna pyaar etna sb kuch smjhti h apna Mujhe is sy brh kr kujh nah chahie jawn....🍫🤌💗🎂
+        bs Dua hy sb therk hojae Mujhe achi job miley jese apko Hasil kr sakon apko hr khushi dy sakon...🌎💗🎂🍫💋🫦
+    </p>
+</div>
+
+<!-- Stage 4: The Final Message (Hidden initially) -->
+<div id="stage-4-message" class="hidden mt-12">
+    <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black text-rose-300 leading-tight tracking-tighter" style="text-shadow: 0 0 15px var(--rose-300);">
+        HAPPY
+        <br>
+        BIRTHDAY!
+    </h1>
+    <p class="mt-4 text-2xl font-light text-slate-400">
+        Happy Birthday Dear Murk Shaikh🎀🫶<br>
+        Regard From Your's Hubby NOOR MUSTAFA JATOI
+    </p>
+</div>
+
+
+            <!-- Stage 4 Button: The Final Reveal -->
+            <button id="stage-4-button" class="hidden mt-10 px-10 py-3 bg-violet-500 text-white font-bold text-2xl rounded-full shadow-lg hover:bg-violet-400 transition duration-500 float-pulse focus:outline-none" onclick="finalReveal()">
+                Tap for the Big Moment
+            </button>
+
+            <!-- Stage 4: The Final Message (Hidden initially) -->
+            <div id="stage-4-message" class="hidden mt-12">
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black text-rose-300 leading-tight tracking-tighter" style="text-shadow: 0 0 15px var(--rose-300);">
+                    HAPPY
+                    <br>
+                    BIRTHDAY!
+                </h1>
+                <p class="mt-4 text-2xl font-light text-slate-400">
+                    To the most incredible person Murk Shaikh. ❤️
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Global Constants
+        const GREETING_NAME = "Murk Shaikh"; // Customize the name here!
+        const API_KEY = ""; // Placeholder, not used for the greeting, but good practice.
+
+        // Firebase (Not used for this static greeting, but kept for context if persistence was needed)
+        // const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        // const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+
+        // Tone.js Setup
+        let synth;
+
+        /**
+         * Initializes Tone.js components.
+         * Must be called by a user interaction handler to enable audio context.
+         */
+        function initializeAudio() {
+            if (synth) return; // Already initialized
+
+            try {
+                // A simple poly-synth to play a major chord
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sine" },
+                    envelope: { attack: 0.05, decay: 0.3, sustain: 0.1, release: 1 },
+                }).toDestination();
+                
+                // Start Tone.js context
+                Tone.start();
+
+            } catch (e) {
+                console.error("Tone.js failed to initialize:", e);
+            }
+        }
+
+        /**
+         * Plays a cheerful chord and sequence on the final reveal.
+         */
+        function playCelebrationSound() {
+            if (!synth) return;
+            try {
+                // Play a simple C Major 7 chord
+                const now = Tone.now();
+                synth.triggerAttackRelease(["C4", "E4", "G4", "B4"], "1.5s", now);
+                synth.triggerAttackRelease(["D4", "F#4", "A4", "C5"], "1s", now + 0.5);
+            } catch (e) {
+                console.error("Failed to play sound:", e);
+            }
+        }
+
+        /**
+         * Starts the main greeting sequence.
+         */
+        function startGreeting() {
+            initializeAudio();
+
+            const stage0 = document.getElementById('stage-0');
+            const greetingContent = document.getElementById('greeting-content');
+            const stage1 = document.getElementById('stage-1');
+
+            // 1. Hide the start button stage
+            stage0.classList.add('opacity-0');
+            
+            // 2. Wait for fade-out, then reveal content
+            setTimeout(() => {
+                stage0.classList.add('hidden');
+                greetingContent.classList.remove('hidden');
+
+                // Customize the name in Stage 1
+                stage1.textContent = `Hey, ${GREETING_NAME}!`;
+
+                // 3. Show the next stages with staggered fade-in
+                document.getElementById('stage-2').classList.add('fade-in-up');
+                document.getElementById('stage-3-button').classList.add('fade-in-up');
+            }, 500);
+        }
+
+        /**
+         * Reveals the personal, heartfelt message (Stage 3).
+         */
+        function revealMessage() {
+            const button = document.getElementById('stage-3-button');
+            const message = document.getElementById('stage-3-message');
+            const finalButton = document.getElementById('stage-4-button');
+
+            // 1. Hide the trigger button
+            button.classList.add('hidden');
+
+            // 2. Show the message
+            message.classList.remove('hidden');
+            
+            // 3. Wait for the message to fade in, then reveal the final button
+            setTimeout(() => {
+                finalButton.classList.remove('hidden');
+            }, 800);
+        }
+
+        /**
+         * Triggers the final celebration: Confetti and Big Happy Birthday message.
+         */
+        function finalReveal() {
+            const finalButton = document.getElementById('stage-4-button');
+            const finalMessage = document.getElementById('stage-4-message');
+
+            // 1. Hide button and show final message
+            finalButton.classList.add('hidden');
+            finalMessage.classList.remove('hidden');
+
+            // 2. Add visual flare (pulse/animation to the final message)
+            finalMessage.querySelector('h1').classList.add('float-pulse');
+
+            // 3. Start the confetti and sound
+            startConfetti();
+            playCelebrationSound();
+        }
+
+        /**
+         * Confetti Generation logic (simulating a particle explosion).
+         */
+        function startConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.classList.remove('hidden');
+
+            const colors = ['#fca5a5', '#a78bfa', '#818cf8', '#63e6be', '#fde047']; // Rose, Violet, Indigo, Emerald, Yellow
+            const pieceCount = 100;
+
+            for (let i = 0; i < pieceCount; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('confetti-piece');
+
+                // Randomize position near the center of the screen
+                const startX = 50 + (Math.random() - 0.5) * 5; // Start near center +/- 5%
+                const startY = 50 + (Math.random() - 0.5) * 5;
+
+                // Apply initial styles and color
+                piece.style.left = `${startX}vw`;
+                piece.style.top = `${startY}vh`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = `${4 + Math.random() * 6}px`; // 4px to 10px wide
+                piece.style.height = `${8 + Math.random() * 12}px`; // 8px to 20px high
+                piece.style.borderRadius = `${Math.random() > 0.5 ? '50%' : '2px'}`; // Square or circle
+
+                // Determine trajectory (mostly upwards, slight spread)
+                const velocityX = (Math.random() - 0.5) * 15; // -7.5 to 7.5
+                const velocityY = -25 - (Math.random() * 10); // -25 to -35 (upwards)
+                const rotationSpeed = (Math.random() - 0.5) * 20;
+
+                // CSS Animation for a parabolic flight path
+                piece.animate([
+                    { opacity: 1, transform: `translate(0, 0) rotate(0deg)` },
+                    { 
+                        opacity: 1,
+                        transform: `translate(${velocityX * 20}px, ${velocityY * 20}px) rotate(${rotationSpeed * 30}deg)`,
+                        easing: 'cubic-bezier(0.1, 1, 0.5, 1)' // Initial burst
+                    },
+                    {
+                        opacity: 0,
+                        transform: `translate(${velocityX * 30}px, 100vh) rotate(${rotationSpeed * 50}deg)`,
+                        easing: 'cubic-bezier(0.7, 0, 0.9, 0.3)' // Gravity fall
+                    }
+                ], {
+                    duration: 3000 + Math.random() * 2000, // 3s to 5s duration
+                    delay: Math.random() * 200, // Stagger the start
+                    fill: 'forwards'
+                });
+
+                container.appendChild(piece);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
